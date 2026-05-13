@@ -1,3 +1,5 @@
+// src/pages/CountryPage.jsx
+
 import {
   useParams,
   useNavigate,
@@ -17,16 +19,44 @@ function CountryPage() {
   } = useCountry(code)
 
   if (loading) {
-    return <p>Loading...</p>
+    return (
+      <p className="page-status">
+        Loading...
+      </p>
+    )
   }
 
   if (error) {
-    return <p>{error}</p>
+    return (
+      <p className="page-status page-status--error">
+        {error}
+      </p>
+    )
   }
 
-  if (!country) {
-    return null
-  }
+  if (!country) return null
+
+  const {
+    name,
+    flags,
+    population,
+    region,
+    subregion,
+    capital,
+    languages,
+    currencies,
+    borders,
+  } = country
+
+  const languageList = languages
+    ? Object.values(languages)
+    : []
+
+  const currencyList = currencies
+    ? Object.values(
+        currencies
+      ).map((c) => c.name)
+    : []
 
   return (
     <div className="country-page">
@@ -34,28 +64,92 @@ function CountryPage() {
         className="back-btn"
         onClick={() => navigate(-1)}
       >
-        Back
+        ← Back
       </button>
 
-      <h1>{country.name.common}</h1>
+      <div className="country-page__layout">
+        <img
+          src={flags.svg}
+          alt={`Flag of ${name.common}`}
+          className="country-page__flag"
+        />
 
-      <img
-        src={country.flags.svg}
-        alt={country.name.common}
-        width="300"
-      />
+        <div className="country-page__info">
+          <h2 className="country-page__name">
+            {name.common}
+          </h2>
 
-      <p>
-        Population:{' '}
-        {country.population.toLocaleString()}
-      </p>
+          <p className="country-page__official">
+            {name.official}
+          </p>
 
-      <p>Region: {country.region}</p>
+          <div className="country-page__details">
+            <div>
+              <p>
+                <strong>
+                  Population:
+                </strong>{' '}
+                {population.toLocaleString()}
+              </p>
 
-      <p>
-        Capital:{' '}
-        {country.capital?.[0] || 'N/A'}
-      </p>
+              <p>
+                <strong>Region:</strong>{' '}
+                {region}
+              </p>
+
+              <p>
+                <strong>
+                  Subregion:
+                </strong>{' '}
+                {subregion ?? 'N/A'}
+              </p>
+
+              <p>
+                <strong>Capital:</strong>{' '}
+                {capital?.[0] ?? 'N/A'}
+              </p>
+            </div>
+
+            <div>
+              <p>
+                <strong>
+                  Languages:
+                </strong>{' '}
+                {languageList.join(', ')}
+              </p>
+
+              <p>
+                <strong>
+                  Currencies:
+                </strong>{' '}
+                {currencyList.join(', ')}
+              </p>
+            </div>
+          </div>
+
+          {borders &&
+            borders.length > 0 && (
+              <div className="borders">
+                <h4>
+                  Border Countries:
+                </h4>
+
+                <div className="borders-list">
+                  {borders.map(
+                    (border) => (
+                      <span
+                        key={border}
+                        className="border-badge"
+                      >
+                        {border}
+                      </span>
+                    )
+                  )}
+                </div>
+              </div>
+            )}
+        </div>
+      </div>
     </div>
   )
 }

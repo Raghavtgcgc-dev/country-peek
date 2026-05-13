@@ -1,11 +1,11 @@
 // src/components/Header.jsx
 
 import { Link } from 'react-router-dom'
-
 import { useTheme } from '../context/ThemeContext'
 
 function Header() {
-  const { theme, toggleTheme } = useTheme()
+  const { theme, toggleTheme } =
+    useTheme()
 
   return (
     <header className="header">
@@ -25,6 +25,11 @@ function Header() {
 
         <button
           className="theme-toggle"
+          aria-label={
+            theme === 'light'
+              ? 'Switch to dark mode'
+              : 'Switch to light mode'
+          }
           onClick={toggleTheme}
         >
           {theme === 'light'

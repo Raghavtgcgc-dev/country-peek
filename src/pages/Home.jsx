@@ -6,9 +6,7 @@ import {
 } from 'react'
 
 import SearchBar from '../components/SearchBar'
-
 import FilterBar from '../components/FilterBar'
-
 import CountryCard from '../components/CountryCard'
 
 function Home() {
@@ -117,6 +115,16 @@ function Home() {
           {error}
         </p>
       )}
+
+      {!loading &&
+        !error &&
+        countries.length > 0 &&
+        displayed.length === 0 && (
+          <p className="home__status">
+            No countries found for this
+            region.
+          </p>
+        )}
 
       {!loading &&
         !error &&

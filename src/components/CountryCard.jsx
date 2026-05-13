@@ -14,12 +14,15 @@ function CountryCard({ country }) {
     cca3,
   } = country
 
-  const { favourites, dispatch } =
-    useFavourites()
+  const {
+    favourites,
+    dispatch,
+  } = useFavourites()
 
-  const isSaved = favourites.some(
-    (fav) => fav.cca3 === cca3
-  )
+  const isSaved =
+    favourites.some(
+      (fav) => fav.cca3 === cca3
+    )
 
   function handleFavourite(e) {
     e.preventDefault()
@@ -45,7 +48,7 @@ function CountryCard({ country }) {
     >
       <img
         src={flags.svg}
-        alt={name.common}
+        alt={`Flag of ${name.common}`}
         className="card__flag"
       />
 
@@ -75,6 +78,12 @@ function CountryCard({ country }) {
               ? 'fav-btn--saved'
               : ''
           }`}
+          aria-label={
+            isSaved
+              ? `Remove ${name.common} from favourites`
+              : `Save ${name.common} to favourites`
+          }
+          aria-pressed={isSaved}
           onClick={handleFavourite}
         >
           {isSaved
