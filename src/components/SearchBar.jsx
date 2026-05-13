@@ -1,5 +1,8 @@
 // src/components/SearchBar.jsx
-function SearchBar({ query, onQueryChange }) {
+function SearchBar({
+  query,
+  onQueryChange,
+}) {
   return (
     <div className="search-bar">
       <input
@@ -8,7 +11,9 @@ function SearchBar({ query, onQueryChange }) {
         placeholder="Search for a country..."
         aria-label="Search for a country"
         value={query}
-        onChange={(e) => onQueryChange(e.target.value)}
+        onChange={(e) =>
+          onQueryChange(e.target.value)
+        }
       />
     </div>
   )

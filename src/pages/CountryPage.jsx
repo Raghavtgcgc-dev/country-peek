@@ -1,15 +1,28 @@
 // src/pages/CountryPage.jsx
-import { useParams, useNavigate } from 'react-router-dom'
+import {
+  useParams,
+  useNavigate,
+} from 'react-router-dom'
+
 import useCountry from '../hooks/useCountry'
 
 function CountryPage() {
   const { code } = useParams()
+
   const navigate = useNavigate()
 
-  const { country, loading, error } = useCountry(code)
+  const {
+    country,
+    loading,
+    error,
+  } = useCountry(code)
 
   if (loading) {
-    return <p className="page-status">Loading...</p>
+    return (
+      <p className="page-status">
+        Loading...
+      </p>
+    )
   }
 
   if (error) {
@@ -39,7 +52,9 @@ function CountryPage() {
     : []
 
   const currencyList = currencies
-    ? Object.values(currencies).map((c) => c.name)
+    ? Object.values(
+        currencies
+      ).map((c) => c.name)
     : []
 
   return (
@@ -70,16 +85,21 @@ function CountryPage() {
           <div className="country-page__details">
             <div>
               <p>
-                <strong>Population:</strong>{' '}
+                <strong>
+                  Population:
+                </strong>{' '}
                 {population.toLocaleString()}
               </p>
 
               <p>
-                <strong>Region:</strong> {region}
+                <strong>Region:</strong>{' '}
+                {region}
               </p>
 
               <p>
-                <strong>Subregion:</strong>{' '}
+                <strong>
+                  Subregion:
+                </strong>{' '}
                 {subregion}
               </p>
 
@@ -91,33 +111,42 @@ function CountryPage() {
 
             <div>
               <p>
-                <strong>Languages:</strong>{' '}
+                <strong>
+                  Languages:
+                </strong>{' '}
                 {languageList.join(', ')}
               </p>
 
               <p>
-                <strong>Currencies:</strong>{' '}
+                <strong>
+                  Currencies:
+                </strong>{' '}
                 {currencyList.join(', ')}
               </p>
             </div>
           </div>
 
-          {borders && borders.length > 0 && (
-            <div className="borders">
-              <h4>Border Countries:</h4>
+          {borders &&
+            borders.length > 0 && (
+              <div className="borders">
+                <h4>
+                  Border Countries:
+                </h4>
 
-              <div className="borders-list">
-                {borders.map((border) => (
-                  <span
-                    key={border}
-                    className="border-badge"
-                  >
-                    {border}
-                  </span>
-                ))}
+                <div className="borders-list">
+                  {borders.map(
+                    (border) => (
+                      <span
+                        key={border}
+                        className="border-badge"
+                      >
+                        {border}
+                      </span>
+                    )
+                  )}
+                </div>
               </div>
-            </div>
-          )}
+            )}
         </div>
       </div>
     </div>
