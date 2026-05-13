@@ -1,4 +1,5 @@
 // src/components/SearchBar.jsx
+
 function SearchBar({
   query,
   onQueryChange,

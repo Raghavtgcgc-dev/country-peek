@@ -1,10 +1,11 @@
 // src/components/Header.jsx
+
 import { Link } from 'react-router-dom'
+
 import { useTheme } from '../context/ThemeContext'
 
 function Header() {
-  const { theme, toggleTheme } =
-    useTheme()
+  const { theme, toggleTheme } = useTheme()
 
   return (
     <header className="header">

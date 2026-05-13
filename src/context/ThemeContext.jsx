@@ -1,4 +1,5 @@
 // src/context/ThemeContext.jsx
+
 import {
   createContext,
   useState,
@@ -8,17 +9,20 @@ import {
 const ThemeContext = createContext()
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState('light')
+  const [theme, setTheme] =
+    useState('light')
 
   function toggleTheme() {
     if (theme === 'light') {
       setTheme('dark')
+
       document.body.setAttribute(
         'data-theme',
         'dark'
       )
     } else {
       setTheme('light')
+
       document.body.removeAttribute(
         'data-theme'
       )
@@ -27,7 +31,10 @@ export function ThemeProvider({ children }) {
 
   return (
     <ThemeContext.Provider
-      value={{ theme, toggleTheme }}
+      value={{
+        theme,
+        toggleTheme,
+      }}
     >
       {children}
     </ThemeContext.Provider>

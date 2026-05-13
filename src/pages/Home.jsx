@@ -1,12 +1,15 @@
 // src/pages/Home.jsx
+
 import {
   useState,
   useEffect,
 } from 'react'
 
 import SearchBar from '../components/SearchBar'
-import CountryCard from '../components/CountryCard'
+
 import FilterBar from '../components/FilterBar'
+
+import CountryCard from '../components/CountryCard'
 
 function Home() {
   const [query, setQuery] =
@@ -31,8 +34,6 @@ function Home() {
     if (!query.trim()) {
       setCountries([])
       setError(null)
-      setRegion('All')
-      setSortBy('')
       return
     }
 

@@ -1,4 +1,3 @@
-// src/App.jsx
 import {
   BrowserRouter,
   Routes,
@@ -8,6 +7,7 @@ import {
 import Header from './components/Header'
 import Home from './pages/Home'
 import CountryPage from './pages/CountryPage'
+import Favourites from './pages/Favourites'
 import NotFound from './pages/NotFound'
 
 import './styles/App.css'
@@ -17,33 +17,27 @@ function App() {
     <BrowserRouter>
       <Header />
 
-      <main>
-        <Routes>
-          <Route
-            path="/"
-            element={<Home />}
-          />
+      <Routes>
+        <Route
+          path="/"
+          element={<Home />}
+        />
 
-          <Route
-            path="/country/:code"
-            element={<CountryPage />}
-          />
+        <Route
+          path="/country/:code"
+          element={<CountryPage />}
+        />
 
-          <Route
-            path="/favourites"
-            element={
-              <div className="page">
-                Favourites Page
-              </div>
-            }
-          />
+        <Route
+          path="/favourites"
+          element={<Favourites />}
+        />
 
-          <Route
-            path="*"
-            element={<NotFound />}
-          />
-        </Routes>
-      </main>
+        <Route
+          path="*"
+          element={<NotFound />}
+        />
+      </Routes>
     </BrowserRouter>
   )
 }

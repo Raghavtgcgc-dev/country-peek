@@ -1,4 +1,5 @@
 // src/components/FilterBar.jsx
+
 function FilterBar({
   region,
   onRegionChange,
@@ -14,21 +15,11 @@ function FilterBar({
         }
       >
         <option value="All">All</option>
-        <option value="Africa">
-          Africa
-        </option>
-        <option value="Americas">
-          Americas
-        </option>
-        <option value="Asia">
-          Asia
-        </option>
-        <option value="Europe">
-          Europe
-        </option>
-        <option value="Oceania">
-          Oceania
-        </option>
+        <option value="Africa">Africa</option>
+        <option value="Americas">Americas</option>
+        <option value="Asia">Asia</option>
+        <option value="Europe">Europe</option>
+        <option value="Oceania">Oceania</option>
       </select>
 
       <select
@@ -37,9 +28,7 @@ function FilterBar({
           onSortChange(e.target.value)
         }
       >
-        <option value="">
-          Default
-        </option>
+        <option value="">Default</option>
 
         <option value="name">
           Name (A–Z)
