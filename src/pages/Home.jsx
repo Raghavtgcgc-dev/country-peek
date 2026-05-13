@@ -8,6 +8,7 @@ import {
 import SearchBar from '../components/SearchBar'
 import FilterBar from '../components/FilterBar'
 import CountryCard from '../components/CountryCard'
+import Loader from '../components/Loader'
 
 function Home() {
   const [query, setQuery] =
@@ -104,11 +105,7 @@ function Home() {
         onSortChange={setSortBy}
       />
 
-      {loading && (
-        <p className="home__status">
-          Loading...
-        </p>
-      )}
+      {loading && <Loader />}
 
       {error && (
         <p className="home__status home__status--error">

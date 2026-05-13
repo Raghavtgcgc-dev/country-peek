@@ -7,6 +7,8 @@ import {
 
 import useCountry from '../hooks/useCountry'
 
+import Loader from '../components/Loader'
+
 function CountryPage() {
   const { code } = useParams()
 
@@ -19,11 +21,7 @@ function CountryPage() {
   } = useCountry(code)
 
   if (loading) {
-    return (
-      <p className="page-status">
-        Loading...
-      </p>
-    )
+    return <Loader />
   }
 
   if (error) {

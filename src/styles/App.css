@@ -378,3 +378,29 @@ body {
     flex-direction: column;
   }
 }
+
+/* Add at bottom of src/styles/App.css */
+
+/* LOADER */
+
+.loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 0;
+}
+
+.loader {
+  width: 55px;
+  height: 55px;
+  border: 6px solid #dbeafe;
+  border-top: 6px solid #2563eb;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
